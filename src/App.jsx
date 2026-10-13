@@ -1,24 +1,25 @@
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, NavLink, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import './index.css';
 
 // npm run build
 // npm run deploy
 
+const navLinkClass = ({ isActive }) =>
+  `hover:underline hover:text-blue-600 ${isActive ? 'font-bold text-blue-900' : 'text-gray-700'}`;
+
 function App() {
   return (
     <Router basename="/tianhui_han_website">
       <div className="min-h-screen bg-white text-gray-900 font-mono ">
-        <h1 className="text-xl font-bold text-center bg-gray-100 pt-4 pb-4">Tianhui (Tiffany) Han</h1>
-        {/* <nav className="bg-gray-200 p-4 shadow-md flex justify-center items-center ">
-          <div className="space-x-32 items-center text-center font-mono ">
-            <Link to="/" className="hover:underline hover:text-blue-600">Home</Link>
-            <Link to="/about" className="hover:underline hover:text-blue-600">About</Link>
-            <Link to="/projects" className="hover:underline hover:text-blue-600">Projects</Link>
-            <Link to="/contact" className="hover:underline hover:text-blue-600">Contact</Link>
-            <a href="/Tiffany_Resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:underline">Resume</a>
-          </div>
-        </nav> */}
+        <header className="bg-gray-100 px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+          <Link to="/" className="text-2xl font-bold text-gray-900">Tianhui (Tiffany) Han</Link>
+          <nav className="flex items-center gap-8">
+            <NavLink to="/" end className={navLinkClass}>Home</NavLink>
+            <NavLink to="/projects" className={navLinkClass}>Projects</NavLink>
+            <a href="/tianhui_han_website/Tiffany_s_Robotics_Resume.pdf" target="_blank" rel="noopener noreferrer" className={navLinkClass({ isActive: false })}>Resume</a>
+          </nav>
+        </header>
 
         <main className="p-8">
           <Routes>
@@ -35,11 +36,7 @@ function App() {
 }
 
 function Home() {
-  const scrollToProjects = () => {
-    document.getElementById('project_section').scrollIntoView({
-      behavior: 'smooth'
-    });
-  };
+  const navigate = useNavigate();
 
   const scrollToPublications = () => {
     document.getElementById('publications_section').scrollIntoView({
@@ -62,17 +59,17 @@ function Home() {
 
         {/* Right side - Content */}
         <div className="flex-1">
-          <p className="mb-6">Hi! I'm a recent Computer Science graduate from Carnegie Mellon University.
-            I'm continuing at CMU to pursue a Master's in Robotics (MSR). My general research interst is in
-            robotics simulation and healthcare robotics. Previously, I worked with Professor Zeynep Temel
-            on physics simulation and learning of soft, foldable robots. Currently, I'm exploring my research interests in
-            assitive robotics with at the Robotic Caregiving and Human Interaction (RCHI) lab advised by Professor Zackory Erickson.
-            I'm currently working on a development of in-attention robotic assisted feeding policy.
+          <p className="mb-6">Hi! I'm a Master's in Robotics (MSR) student at Carnegie Mellon University, graduating in May 2027.
+            My research interests are in robot learning, reinforcement learning, manipulation, and assistive robotics.
+            Currently, I'm working on attention-aware robot-assisted feeding at the Robotic Caregiving and Human Interaction (RCHI) lab,
+            advised by Professor Zackory Erickson. In summer 2026, I interned at Persona AI, where I worked on
+            VLA post-training for bimanual manipulation. Previously, I worked with Professor Zeynep Temel
+            on physics simulation and reinforcement learning of soft, foldable origami mechanisms.
           </p>
           <div className="space-x-4 mb-6">
-            <button className="bg-blue-900 text-white px-4 py-2 rounded hover:bg-blue-600" onClick={scrollToProjects}>View Projects</button>
+            <button className="bg-blue-900 text-white px-4 py-2 rounded hover:bg-blue-600" onClick={() => navigate('/projects')}>View Projects</button>
             <button className="bg-blue-300 text-black px-4 py-2 rounded hover:bg-blue-500" onClick={scrollToPublications}>View Publications</button>
-            <button onClick={() => window.open('/tianhui_han_website/Tiffany_Resume.pdf')} className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-500">Download Resume</button>
+            <button onClick={() => window.open('/tianhui_han_website/Tiffany_s_Robotics_Resume.pdf')} className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-500">Download Resume</button>
           </div>
 
           {/* Social Media Links Row */}
@@ -125,9 +122,6 @@ function Home() {
         <TechExp />
       </div>
       <div className="mt-12">
-        <Projects />
-      </div>
-      <div className="mt-12">
         <Publications />
       </div>
     </div>
@@ -149,34 +143,42 @@ function About() {
 function TechExp() {
   const TechExps = [
     {
-      title: 'Graduate Research Assistant',
-      info: "Carnegie Mellon University, Obi Robotics Company",
-      description: `Built a multimodal perception system for an assistive feeding robot combining computer vision and gaze tracking to
-      model user attentiveness. Built and collected VLM baseline performance and implementing Transformer and TCN
-      architectures for predictive attention modeling.`,
-      tech: ['Assitive Robotics', 'VLM', 'Deep Learning', 'Transformer']
+      title: 'Machine Learning for Manipulation Intern',
+      info: "Persona AI, Houston, TX (May 2026 - Aug 2026)",
+      description: `Implemented an end-to-end DAgger-based VLA post-training pipeline for bimanual manipulation, improving success
+      by 50%+ on a long-horizon welding-cable manipulation task through corrective demonstrations. Developed VLA & residual RL
+      and HIL-SERL pipelines for contact-rich manipulation, achieving 80%+ success. Improved deployment robustness with
+      stagnation detection, action-chunk resets, and action resampling.`,
+      tech: ['VLA', 'DAgger', 'Residual RL', 'HIL-SERL']
     },
     {
-      title: 'Robotics Undergraduate Research Fellowship',
-      info: "Carnegie Mellon University (2024 - 2025)",
-      description: `Created soft, foldable mechanisms in physics simulator MuJoCo and trained RL agents to perform goal-conditioned tasks. 
-      Built user-friendly Graphical Interface to facilitate user input conversion to 3D physics 
-      simulations incorporating Graham scan and Delaunay triangulation.`,
+      title: 'Robotics Graduate Research Assistant, ML & Assistive Robotics',
+      info: "DESiN LLC - Obi Assistive Devices Division & CMU Robotics Institute (Aug 2025 - present)",
+      description: `Built a real-time perception pipeline for assistive feeding, extracting facial & pose features for attentiveness
+      inference. Trained and evaluated temporal attention models using MLP, TCN, Transformer, and VLM baselines with
+      subject-independent validation. Optimized 1.2k-feature extraction and inference for real-time deployment on robotic
+      feeding systems.`,
+      tech: ['Assistive Robotics', 'VLM', 'Deep Learning', 'Transformer', 'TCN']
+    },
+    {
+      title: 'Robotics AI Intern',
+      info: "CMU Robotics Institute (Jun 2025 - Aug 2025)",
+      description: `Built training pipelines & collected 100+ demonstrations to train DreamerV3 world models on 3 manipulation tasks.
+      Analyzed learned-dynamics and control failure modes to improve predictive modeling for deformable manipulation.`,
+      tech: ['DreamerV3', 'World Models', 'Deformable Manipulation']
+    },
+    {
+      title: 'Undergraduate Research Fellowship, Simulation & Deep Learning',
+      info: "Carnegie Mellon University (May 2024 - May 2025)",
+      description: `Built a simulation framework for 20+ origami mechanisms using MuJoCo flex-body physics and geometry processing.
+      Trained goal-conditioned SAC/PPO policies and optimized mechanism designs using simulation-based search.`,
       tech: ['MuJoCo', 'PyTorch', 'RL', 'PPO', 'SAC']
     },
     {
-      title: 'Software Engineering Intern',
-      info: "Google China Division (2025)",
-      description: `Delivered production grade code by executing full-stack web application development which automates data
-                    collection via a web scraping pipeline and extracted data points into custom SQL database.`,
-      tech: ['Python', 'SQL', 'React', 'Flask']
-    },
-    {
-      title: 'Undergraduate Mathematics Research Apprenticeship',
-      info: "Carnegie Mellon University (2022-2023)",
-      description: `Investigated the properties of convex set representations, researched box convex sets realization given its code.
-      Presented research result poster at 2023 Joint Mathematics Meeting. Paper peer reviewed and accepted for publication
-      at Involve mathematics journal. `,
+      title: 'Mathematics Research Intern',
+      info: "Carnegie Mellon University (May 2022 - Dec 2022)",
+      description: `Investigated structural properties of convex code realizations and developed algorithms for axis-parallel
+      box embeddings.`,
       tech: ['Mathematics', 'Research']
     },
     {
@@ -207,12 +209,20 @@ function TechExp() {
 function Projects() {
   const sampleProjects = [
     {
-      title: 'Mobile Robot (Mobot) Race',
-      info: "March - April 2025",
+      title: 'Tactile-Aware RL for Contact-Rich Manipulation in Simulation',
+      info: "2025",
+      description: `Explored tactile sensing for contact-rich manipulation in simulation, using the TacEx simulator to model
+      GelSight sensors inside Isaac Sim. Showed that adding tactile signals to the policy's observations improves
+      reinforcement learning performance.`,
+      tech: ['Isaac Sim', 'TacEx', 'GelSight', 'PPO']
+    },
+    {
+      title: 'Autonomous Mobile Robot Navigation & Racing',
+      info: "2025",
       link: "https://www.cs.cmu.edu/mobot/index.html",
       description: `Formulated and built an autonomous mobile robot which plans and execute
        given course map in real-time. Second place at CMU's annual mobile robot competition.`,
-      tech: ['Robotics', 'Rasberry Pi', 'CV', 'Controls']
+      tech: ['CV', 'Planning', 'PID', 'CAD']
     },
     {
       title: 'Raft Consensus Algorithm - Distributed Systems Project',
@@ -236,11 +246,11 @@ function Projects() {
       <h2 className="text-2xl font-semibold mb-4" id="project_section">Projects</h2>
       <div className="space-y-6">
         {sampleProjects.map((project, idx) => (
-          <div key={idx} className="border p-4 rounded shadow-sm hover:scale-105 hover:shadow-md transition-all duration-200 cursor-pointer group">
+          <div key={idx} className={`border p-4 rounded shadow-sm hover:scale-105 hover:shadow-md transition-all duration-200 group ${project.link ? 'cursor-pointer' : ''}`}>
             <h3 className="text-xl font-bold group-hover:text-blue-800 transition-colors duration-200"
-              onClick={() => window.open(project.link, '_blank')}>{project.title}</h3>
+              onClick={() => project.link && window.open(project.link, '_blank')}>{project.title}</h3>
             <p className="text-sm text-gray-600">{project.info}</p>
-            <p className="mt-2 mb-2">{project.description}</p>
+            {project.description && <p className="mt-2 mb-2">{project.description}</p>}
             <p className="text-sm text-gray-600">Tech: {project.tech.join(', ')}</p>
           </div>
         ))}
@@ -252,19 +262,23 @@ function Projects() {
 function Publications() {
   const samplePublications = [
     {
-      title: 'Realizing convex codes with axis-parallel boxes',
-      description: 'Involve, a Journal of Mathematics',
-      link: "https://msp.org/involve/2024/17-4/p05.xhtml"
-    },
-    {
-      title: 'Dynamic Modeling and Interactive Design of Origami Mechanisms',
-      description: 'ICRA Multi-Stable and Origami-based Soft Robots Workshop',
-      link: "/tianhui_han_website/Tianhui_Han_ICRA_Workshop.pdf"
+      title: 'Submission on human attention in human-robot interaction',
+      description: 'Under review, International Conference on Human-Robot Interaction (HRI), 2027'
     },
     {
       title: 'From Fold to Function: Dynamic Modeling and Simulation-Driven Design of Origami Mechanisms',
-      description: '9th IEEE-RAS International Conference on Soft Robotics',
+      description: '9th IEEE-RAS International Conference on Soft Robotics (RoboSoft), 2026',
       link: "https://arxiv.org/abs/2511.10580"
+    },
+    {
+      title: 'Dynamic Modeling and Interactive Design of Origami Mechanisms',
+      description: 'ICRA Multi-Stable and Origami-based Soft Robots Workshop, 2025',
+      link: "/tianhui_han_website/Tianhui_Han_ICRA_Workshop.pdf"
+    },
+    {
+      title: 'Realizing convex codes with axis-parallel boxes',
+      description: 'Involve, a Journal of Mathematics, 2024',
+      link: "https://msp.org/involve/2024/17-4/p05.xhtml"
     },
   ];
   return (
@@ -274,8 +288,8 @@ function Publications() {
         {samplePublications.map((pub, idx) => (
           <div
             key={idx}
-            className="border p-4 rounded shadow-sm hover:scale-105 hover:shadow-md transition-all duration-200 cursor-pointer group"
-            onClick={() => window.open(pub.link, '_blank')}>
+            className={`border p-4 rounded shadow-sm hover:scale-105 hover:shadow-md transition-all duration-200 group ${pub.link ? 'cursor-pointer' : ''}`}
+            onClick={() => pub.link && window.open(pub.link, '_blank')}>
             <h3 className="text-xl font-bold group-hover:text-blue-800 transition-colors duration-200">{pub.title}</h3>
             <p className="text-sm text-gray-600">{pub.description}</p>
           </div>
