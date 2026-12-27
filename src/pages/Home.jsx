@@ -57,6 +57,7 @@ export default function Home() {
               <Link to={`/projects/${project.slug}`} tabIndex={-1} aria-hidden="true"><Thumb item={project} index={i + 1} /></Link>
               <h3><Link to={`/projects/${project.slug}`}>{project.title}</Link></h3>
               <p className="fine">{project.date}. {project.tech}</p>
+              {project.team && <p className="fine">{project.team}</p>}
               <p>{project.summary}</p>
               <EntryLinks item={project} />
             </article>
