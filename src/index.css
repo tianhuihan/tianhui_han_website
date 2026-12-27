@@ -83,6 +83,7 @@ img.thumb { border: 1px solid var(--line); }
 .buttons a, .bibtex-head button { padding: 8px 16px; border: 1px solid var(--link); border-radius: 4px; background: none; color: var(--link); font: 500 15px var(--sans); text-decoration: none; cursor: pointer; }
 .buttons a:hover, .bibtex-head button:hover { background: var(--link); color: #fff; }
 .project-head .lede { max-width: 38em; margin-block: 24px; font-size: 18px; }
+.preview { max-width: 560px; }
 .project-head .notice { margin-top: 32px; padding: 20px; background: var(--wash); }
 
 .project section { margin-top: 64px; }

@@ -18,9 +18,9 @@ export default function Home() {
         <div>
           <h1>Tianhui (Tiffany) Han</h1>
           <p>
-            I'm a Master's in Robotics (MSR) student at Carnegie Mellon University, graduating in May 2027. I work on
-            assistive robots, including assistive feeding and assistive shelf manipulation. My research focuses on
-            perceiving and responding to human intent and signals.
+            I'm a Master's in Robotics (MSR) student at Carnegie Mellon University, graduating in May 2027. I develop
+            robot manipulation systems and learned policies that perceive and respond to human intent and signals, with
+            applications in assistive robotics such as feeding and shelf manipulation.
           </p>
           <p>
             I'm advised by Prof. Zackory Erickson in the Robotic Caregiving and Human Interaction (RCHI) Lab. In summer

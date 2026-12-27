@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Authors } from '../components';
+import { Authors, Thumb } from '../components';
 
 export default function PlaceholderPage({ item }) {
   return (
@@ -11,6 +11,12 @@ export default function PlaceholderPage({ item }) {
         <p className="buttons">{item.links.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}</p>
       )}
       <p className="lede">{item.summary}</p>
+      {item.thumb && (
+        <figure className="preview">
+          <Thumb item={item} />
+          {item.thumbNote && <figcaption>{item.thumbNote}</figcaption>}
+        </figure>
+      )}
       <p className="notice">The full project page is coming soon. <Link to="/">Back to all work</Link></p>
     </section>
   );

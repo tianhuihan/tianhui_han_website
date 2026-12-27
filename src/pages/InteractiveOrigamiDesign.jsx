@@ -7,7 +7,7 @@ const clip = (name) => ({ video: `${dir}${name}.mp4`, poster: `${dir}${name}.jpg
 const BIBTEX = `@inproceedings{han2025dynamic,
   title     = {Dynamic Modeling and Interactive Design of Origami Mechanisms},
   author    = {Han, Tianhui and Patil, Sarvesh and Temel, Zeynep},
-  booktitle = {ICRA Workshop on Multistable and Origami-Based Robotics},
+  booktitle = {ICRA Workshop on Multi-Stable and Origami-based Soft Robots},
   year      = {2025}
 }`;
 

@@ -45,7 +45,7 @@ export const PUBLICATIONS = [
     slug: 'interactive-origami-design',
     title: 'Dynamic Modeling and Interactive Design of Origami Mechanisms',
     authors: ['Tianhui Han', 'Sarvesh Patil', 'Zeynep Temel'],
-    venue: 'ICRA Workshop on Multistable and Origami-Based Robotics, 2025',
+    venue: 'ICRA Workshop on Multi-Stable and Origami-based Soft Robots, 2025',
     summary: 'The workshop paper that introduced the crease-pattern interface behind From Fold to Function.',
     thumb: { video: 'media/interactive-origami-design/interact.mp4', poster: 'media/interactive-origami-design/interact.jpg' },
     links: [{ label: 'Paper', href: asset('Tianhui_Han_ICRA_Workshop.pdf') }],
@@ -74,6 +74,8 @@ export const PROJECTS = [
     date: 'Fall 2026',
     summary: 'A fused CUDA backward kernel that carries point-cloud gradients to camera pose, 4 to 5 times faster than the unfused baseline.',
     tech: 'CUDA, C++, Python',
+    thumb: { video: 'media/thumbs/gpu-pose-alignment.mp4', poster: 'media/thumbs/gpu-pose-alignment.jpg' },
+    thumbNote: 'Two depth frames, in red and cyan, turning white where they align. Frames from the TUM RGB-D dataset (CC BY 4.0).',
     links: [],
     placeholder: true,
   },
@@ -92,6 +94,7 @@ export const PROJECTS = [
     date: 'Spring 2025',
     summary: "A line-following robot with real-time navigation. Second place in CMU's Mobot competition.",
     tech: 'Computer vision, planning, PID, CAD',
+    thumb: { video: 'media/thumbs/mobot.mp4', poster: 'media/thumbs/mobot.jpg' },
     links: [{ label: 'Competition', href: 'https://www.cs.cmu.edu/mobot/index.html' }],
     placeholder: true,
   },
@@ -134,7 +137,7 @@ export const EXPERIENCE = [
 ];
 
 const HOME_DESCRIPTION =
-  "Tianhui (Tiffany) Han is a Master's in Robotics student at Carnegie Mellon University working on robot learning, manipulation, and assistive robotics.";
+  "Tianhui (Tiffany) Han is a Master's in Robotics student at Carnegie Mellon University working on robot manipulation and learned policies that respond to human intent and signals.";
 
 // Used by vite.config.js to emit a real HTML file, with its own title and
 // link preview, for every page. GitHub Pages has no server-side routing.
