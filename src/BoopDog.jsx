@@ -113,9 +113,9 @@ export default function BoopDog() {
     };
   }, [playing]);
 
-  const label = playing ? 'Pause the dog' : 'Play with the dog';
   return (
-    <button type="button" className="boop-dog" aria-label={label} title={label} onClick={() => setPlaying(!playing)}>
+    <button type="button" className="boop-dog" onClick={() => setPlaying(!playing)}>
+      <span className="hint">Click Boopie to {playing ? 'pause' : 'play'}</span>
       <svg ref={ref} width="100%" height={HEIGHT} aria-hidden="true">
         <ellipse data-part="dog-shadow" className="shadow" rx="26" ry="3" />
         <ellipse data-part="ball-shadow" className="shadow" rx="8" ry="2" />
