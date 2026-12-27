@@ -12,7 +12,7 @@ export const LINKS = {
   scholar: 'https://scholar.google.com/citations?user=B2kamRUAAAAJ&hl=en',
   github: 'https://github.com/tianhuihan',
   linkedin: 'https://www.linkedin.com/in/tianhui467/',
-  cv: asset('Tiffany_s_Robotics_Resume.pdf'),
+  cv: asset('Tianhui_Han_CV.pdf'),
 };
 
 export const PUBLICATIONS = [
