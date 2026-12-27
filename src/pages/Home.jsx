@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { asset, EXPERIENCE, PROJECTS, PUBLICATIONS } from '../data';
+import BoopDog from '../BoopDog';
 import { Authors, ContactLinks, Thumb } from '../components';
 
 function EntryLinks({ item }) {
@@ -31,6 +32,8 @@ export default function Home() {
         </div>
         <img src={asset('pictures/profile.webp')} width="640" height="640" alt="Tianhui Han" />
       </section>
+
+      <BoopDog />
 
       <section id="publications">
         <h2>Publications</h2>
