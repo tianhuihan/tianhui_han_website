@@ -47,9 +47,9 @@ export const PUBLICATIONS = [
     authors: ['Tianhui Han', 'Sarvesh Patil', 'Zeynep Temel'],
     venue: 'ICRA Workshop on Multistable and Origami-Based Robotics, 2025',
     summary: 'The workshop paper that introduced the crease-pattern interface behind From Fold to Function.',
-    thumb: { image: 'media/thumbs/interactive-origami-design.webp' },
+    thumb: { video: 'media/interactive-origami-design/interact.mp4', poster: 'media/interactive-origami-design/interact.jpg' },
     links: [{ label: 'Paper', href: asset('Tianhui_Han_ICRA_Workshop.pdf') }],
-    placeholder: true,
+    placeholder: false,
   },
   {
     slug: 'convex-codes',

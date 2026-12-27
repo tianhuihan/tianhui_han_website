@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import { asset } from '../data';
-import { Authors, Loop } from '../components';
+import { Authors, Bibtex, Figure, Loop } from '../components';
 
 const dir = 'media/fold-to-function/';
 const clip = (name) => ({ video: `${dir}${name}.mp4`, poster: `${dir}${name}.jpg` });
@@ -35,15 +34,6 @@ const BIBTEX = `@inproceedings{han2026fold,
   primaryClass  = {cs.RO}
 }`;
 
-function Figure({ name, width, height, alt, children, className }) {
-  return (
-    <figure className={className}>
-      <img src={asset(`${dir}${name}.webp`)} width={width} height={height} alt={alt} loading="lazy" />
-      <figcaption>{children}</figcaption>
-    </figure>
-  );
-}
-
 function Clips({ items }) {
   return (
     <div className="clips">
@@ -65,13 +55,6 @@ function Bar({ kind, label, value, children }) {
       <span className="bar-value">{children}</span>
     </div>
   );
-}
-
-function CopyBibtex() {
-  const [status, setStatus] = useState('Copy');
-  const copy = () => navigator.clipboard.writeText(BIBTEX)
-    .then(() => setStatus('Copied'), () => setStatus('Copy failed'));
-  return <button type="button" onClick={copy} aria-live="polite">{status}</button>;
 }
 
 export default function FoldToFunction({ item }) {
@@ -118,7 +101,7 @@ export default function FoldToFunction({ item }) {
         </p>
       </section>
 
-      <Figure name="overview" width="2241" height="543"
+      <Figure src={`${dir}overview.webp`} width="2241" height="543"
         alt="Pipeline from design specification, to simulation and optimization in a feedback loop, to hardware validation">
         Define a design in the GUI, simulate and optimize it in MuJoCo, then build the best one.
       </Figure>
@@ -141,7 +124,7 @@ export default function FoldToFunction({ item }) {
             <figcaption>Defining a single fold in the GUI.</figcaption>
           </figure>
         </div>
-        <Figure name="gui-to-mujoco" width="1088" height="447" className="medium"
+        <Figure src={`${dir}gui-to-mujoco.webp`} width="1088" height="447" className="medium"
           alt="A triangular crease pattern with labeled panels, key points, creases and actuation, converted to a MuJoCo model">
           Key points are purple, actuated points yellow, and creases red. Raising the arm tips folds the flat sheet into a
           table that moves a sphere.
@@ -170,7 +153,7 @@ export default function FoldToFunction({ item }) {
               the same region and did slightly better: 47.2 cm at θ ≈ 115.5° and <i>l</i> ≈ 10.2 cm.
             </p>
           </div>
-          <Figure name="heatmap" width="1068" height="769"
+          <Figure src={`${dir}heatmap.webp`} width="1068" height="769"
             alt="Heatmap of throwing distance over arm length and fold angle, with optimization paths converging at short arms and sharp angles">
             Average simulated distance in meters (darker is farther), with CMA-ES paths over 200 generations.
           </Figure>
@@ -194,10 +177,10 @@ export default function FoldToFunction({ item }) {
           <p className="fine">Mean throwing distance. Hardware shows standard deviation over three trials.</p>
         </div>
         <div className="pair">
-          <Figure name="designs" width="980" height="649" alt="Three red printed catapults with their arm lengths and fold angles">
+          <Figure src={`${dir}designs.webp`} width="980" height="649" alt="Three red printed catapults with their arm lengths and fold angles">
             The three printed designs, each with its own arm length and fold angle.
           </Figure>
-          <Figure name="setup" width="762" height="678" alt="Printed catapult on a blue base with two Dynamixel motors, dimensions labeled">
+          <Figure src={`${dir}setup.webp`} width="762" height="678" alt="Printed catapult on a blue base with two Dynamixel motors, dimensions labeled">
             Two Dynamixel motors rotate 75° outward to fire the catapult.
           </Figure>
         </div>
@@ -217,10 +200,7 @@ export default function FoldToFunction({ item }) {
           controls playsInline preload="none" aria-label="Paper video" />
       </section>
 
-      <section id="bibtex">
-        <div className="bibtex-head"><h2>BibTeX</h2><CopyBibtex /></div>
-        <pre>{BIBTEX}</pre>
-      </section>
+      <Bibtex>{BIBTEX}</Bibtex>
     </article>
   );
 }

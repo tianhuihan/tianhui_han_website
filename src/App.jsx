@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams } 
 import { BASE, LINKS, PROJECTS, PUBLICATIONS, ROUTES } from './data';
 import Home from './pages/Home';
 import FoldToFunction from './pages/FoldToFunction';
+import InteractiveOrigamiDesign from './pages/InteractiveOrigamiDesign';
 import PlaceholderPage from './pages/PlaceholderPage';
 import NotFound from './pages/NotFound';
 
@@ -10,7 +11,10 @@ import NotFound from './pages/NotFound';
 // npm run deploy
 
 // Finished project pages. Anything not listed here shows the placeholder.
-const PAGES = { 'fold-to-function': FoldToFunction };
+const PAGES = {
+  'fold-to-function': FoldToFunction,
+  'interactive-origami-design': InteractiveOrigamiDesign,
+};
 
 function ProjectPage() {
   const { slug } = useParams();

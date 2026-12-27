@@ -102,6 +102,9 @@ figure + p.text { margin-top: 28px; }
 .hero { display: grid; grid-template-columns: 3fr 4fr; gap: 16px; margin-top: 36px; }
 .hero video { aspect-ratio: 4 / 3; object-fit: cover; object-position: left; }
 .hero figure:last-child video { aspect-ratio: 16 / 9; }
+.hero-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hero.hero-even figure video { aspect-ratio: 16 / 10; }
+.hero-even video { border: 1px solid var(--line); }
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center; }
 .clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .clips video { border: 1px solid var(--line); }
@@ -127,7 +130,7 @@ pre { margin: 0; padding: 20px; overflow-x: auto; background: var(--wash); borde
   main > section { margin-top: 56px; }
   main > .intro { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 16px; }
   .intro img { width: 180px; order: -1; }
-  .pub, .job, .split, .hero, .pair, .cards { grid-template-columns: minmax(0, 1fr); }
+  .pub, .job, .split, .hero, .hero-even, .pair, .cards { grid-template-columns: minmax(0, 1fr); }
   .contacts { gap: 12px 18px; }
   .pub, .split { gap: 16px; }
   .job { gap: 2px; }
@@ -137,3 +140,6 @@ pre { margin: 0; padding: 20px; overflow-x: auto; background: var(--wash); borde
 @media (max-width: 460px) {
   .clips { grid-template-columns: minmax(0, 1fr); }
 }
+
+.steps { margin-inline: 0; padding-left: 22px; }
+.steps li { margin-bottom: 8px; }

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { asset, LINKS } from './data';
 
 // A silent looping clip that plays only while on screen, and shows controls
@@ -78,5 +78,29 @@ export function ContactLinks() {
         </li>
       ))}
     </ul>
+  );
+}
+
+export function Figure({ src, width, height, alt, children, className }) {
+  return (
+    <figure className={className}>
+      <img src={asset(src)} width={width} height={height} alt={alt} loading="lazy" />
+      <figcaption>{children}</figcaption>
+    </figure>
+  );
+}
+
+export function Bibtex({ children }) {
+  const [status, setStatus] = useState('Copy');
+  const copy = () => navigator.clipboard.writeText(children)
+    .then(() => setStatus('Copied'), () => setStatus('Copy failed'));
+  return (
+    <section id="bibtex">
+      <div className="bibtex-head">
+        <h2>BibTeX</h2>
+        <button type="button" onClick={copy} aria-live="polite">{status}</button>
+      </div>
+      <pre>{children}</pre>
+    </section>
   );
 }
